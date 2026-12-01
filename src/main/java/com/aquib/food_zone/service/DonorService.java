@@ -3,12 +3,10 @@ package com.aquib.food_zone.service;
 import com.aquib.food_zone.dto.DonorPatchRequest;
 import com.aquib.food_zone.entity.Donor;
 import com.aquib.food_zone.exception.DonorNotFoundException;
-import com.aquib.food_zone.repositories.DonorRepository;
+import com.aquib.food_zone.repository.DonorRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class DonorService {

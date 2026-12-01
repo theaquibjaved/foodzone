@@ -1,0 +1,30 @@
+package com.aquib.food_zone.controller;
+
+import com.aquib.food_zone.dto.DonationBatchRequest;
+import com.aquib.food_zone.dto.DonationBatchResponse;
+import com.aquib.food_zone.service.DonationBatchService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/donation-batches")
+public class DonationBatchController {
+    private final DonationBatchService donationBatchService;
+
+    public DonationBatchController(DonationBatchService donationBatchService) {
+        this.donationBatchService = donationBatchService;
+    }
+
+    @PostMapping
+    public ResponseEntity<DonationBatchResponse> createDonationBatch(
+            @RequestBody DonationBatchRequest request) {
+
+        DonationBatchResponse response = donationBatchService.createDonationBatch(request);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+}

@@ -1,4 +1,4 @@
-package com.aquib.food_zone.repositories;
+package com.aquib.food_zone.repository;
 
 import com.aquib.food_zone.entity.Donor;
 import org.springframework.data.domain.Page;
