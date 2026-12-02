@@ -1,6 +1,9 @@
 package com.aquib.food_zone.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 
 @Entity
 @Table(name = "collection_centers")
@@ -8,10 +11,15 @@ public class CollectionCenter {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+    @NotBlank
     private String name;
+    @NotBlank
     private String city;
+    @NotBlank
     private String address;
+    @Positive
     private double capacityInKg;
+    @PositiveOrZero
     private double occupiedCapacityInKg;
 
     public int getId() {

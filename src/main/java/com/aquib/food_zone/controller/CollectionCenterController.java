@@ -3,6 +3,7 @@ package com.aquib.food_zone.controller;
 
 import com.aquib.food_zone.entity.CollectionCenter;
 import com.aquib.food_zone.service.CollectionCenterService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +23,7 @@ public class CollectionCenterController {
     // Create Collection Center
     @PostMapping
     public ResponseEntity<CollectionCenter> createCollectionCenter(
-            @RequestBody CollectionCenter request) {
+            @Valid @RequestBody CollectionCenter request) {
 
         CollectionCenter response =
                 collectionCenterService.createCollectionCenter(request);
@@ -55,7 +56,7 @@ public class CollectionCenterController {
     @PutMapping("/{id}")
     public ResponseEntity<CollectionCenter> updateCollectionCenter(
             @PathVariable int id,
-            @RequestBody CollectionCenter request) {
+            @Valid @RequestBody CollectionCenter request) {
 
         CollectionCenter response =
                 collectionCenterService.updateCollectionCenter(id, request);

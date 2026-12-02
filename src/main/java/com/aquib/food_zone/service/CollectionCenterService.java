@@ -4,6 +4,8 @@ import com.aquib.food_zone.entity.CollectionCenter;
 import com.aquib.food_zone.repository.CollectionCenterRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class CollectionCenterService {
     private final CollectionCenterRepository collectionCenterRepository;
@@ -13,6 +15,7 @@ public class CollectionCenterService {
     }
 
     public CollectionCenter createCollectionCenter(CollectionCenter collectionCenter){
+        validateCapacity(collectionCenter);
         return collectionCenterRepository.save(collectionCenter);
     }
 
@@ -38,12 +41,25 @@ public class CollectionCenterService {
         existing.setCapacityInKg(request.getCapacityInKg());
         existing.setOccupiedCapacityInKg(request.getOccupiedCapacityInKg());
 
+        validateCapacity(request);
+
         return collectionCenterRepository.save(existing);
     }
 
     public void deleteCollectionCenter(int id) {
         CollectionCenter existing = getCollectionCenterById(id);
         collectionCenterRepository.delete(existing);
+    }
+
+    private void validateCapacity(CollectionCenter collectionCenter) {
+
+        if (collectionCenter.getOccupiedCapacityInKg()
+                > collectionCenter.getCapacityInKg()) {
+
+            throw new IllegalArgumentException(
+                    "Occupied capacity cannot exceed total capacity"
+            );
+        }
     }
 
 }
