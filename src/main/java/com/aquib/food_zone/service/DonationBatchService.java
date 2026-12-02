@@ -5,6 +5,7 @@ import com.aquib.food_zone.dto.DonationBatchResponse;
 import com.aquib.food_zone.entity.CollectionCenter;
 import com.aquib.food_zone.entity.DonationBatch;
 import com.aquib.food_zone.entity.Donor;
+import com.aquib.food_zone.enums.DonationStatus;
 import com.aquib.food_zone.repository.CollectionCenterRepository;
 import com.aquib.food_zone.repository.DonationBatchRepository;
 import com.aquib.food_zone.repository.DonorRepository;
@@ -37,7 +38,7 @@ public class DonationBatchService {
         batch.setFoodType(request.getFoodType());
         batch.setWeightInKg(request.getWeightInKg());
         batch.setExpiryDate(request.getExpiryDate());
-        batch.setStatus(request.getStatus());
+        batch.setStatus(DonationStatus.AVAILABLE);
         batch.setCreatedAt(LocalDateTime.now());
 
         CollectionCenter collectionCenter =

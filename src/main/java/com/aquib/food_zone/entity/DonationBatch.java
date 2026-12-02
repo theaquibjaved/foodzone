@@ -1,5 +1,6 @@
 package com.aquib.food_zone.entity;
 
+import com.aquib.food_zone.enums.DonationStatus;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -15,7 +16,10 @@ public class DonationBatch {
     private String foodType;
     private double weightInKg;
     private LocalDate expiryDate;
-    private String status;
+
+    @Enumerated(EnumType.STRING)
+    private DonationStatus status;
+
     private LocalDateTime createdAt;
 
     @ManyToOne
@@ -59,11 +63,11 @@ public class DonationBatch {
         this.expiryDate = expiryDate;
     }
 
-    public String getStatus() {
+    public DonationStatus getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(DonationStatus status) {
         this.status = status;
     }
 

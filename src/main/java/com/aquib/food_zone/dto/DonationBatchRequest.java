@@ -1,5 +1,7 @@
 package com.aquib.food_zone.dto;
 
+import com.aquib.food_zone.enums.DonationStatus;
+
 import java.time.LocalDate;
 
 public class DonationBatchRequest {
@@ -7,7 +9,6 @@ public class DonationBatchRequest {
     private String foodType;
     private double weightInKg;
     private LocalDate expiryDate;
-    private String status;
     private int donorId;
     private int collectionCenterId;
 
@@ -33,14 +34,6 @@ public class DonationBatchRequest {
 
     public void setExpiryDate(LocalDate expiryDate) {
         this.expiryDate = expiryDate;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
     }
 
     public int getDonorId() {
