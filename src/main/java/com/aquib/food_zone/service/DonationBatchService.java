@@ -2,8 +2,10 @@ package com.aquib.food_zone.service;
 
 import com.aquib.food_zone.dto.DonationBatchRequest;
 import com.aquib.food_zone.dto.DonationBatchResponse;
+import com.aquib.food_zone.entity.CollectionCenter;
 import com.aquib.food_zone.entity.DonationBatch;
 import com.aquib.food_zone.entity.Donor;
+import com.aquib.food_zone.repository.CollectionCenterRepository;
 import com.aquib.food_zone.repository.DonationBatchRepository;
 import com.aquib.food_zone.repository.DonorRepository;
 import org.springframework.stereotype.Service;
@@ -15,12 +17,14 @@ public class DonationBatchService {
 
     private final DonationBatchRepository donationBatchRepository;
     private final DonorRepository donorRepository;
+    private final CollectionCenterRepository collectionCenterRepository;
 
     public DonationBatchService(
             DonationBatchRepository donationBatchRepository,
-            DonorRepository donorRepository) {
+            DonorRepository donorRepository, CollectionCenterRepository collectionCenterRepository) {
         this.donationBatchRepository = donationBatchRepository;
         this.donorRepository = donorRepository;
+        this.collectionCenterRepository = collectionCenterRepository;
     }
 
     public DonationBatchResponse createDonationBatch(DonationBatchRequest request) {
@@ -36,10 +40,16 @@ public class DonationBatchService {
         batch.setStatus(request.getStatus());
         batch.setCreatedAt(LocalDateTime.now());
 
-        // Maintain both sides of the relationship
+        CollectionCenter collectionCenter =
+                collectionCenterRepository.findById(request.getCollectionCenterId())
+                        .orElseThrow(() ->
+                                new RuntimeException("Collection Center not found"));
+
         donor.addDonationBatch(batch);
+        collectionCenter.addDonationBatch(batch);
 
         DonationBatch savedBatch = donationBatchRepository.save(batch);
+
 
         return new DonationBatchResponse(
                 savedBatch.getId(),

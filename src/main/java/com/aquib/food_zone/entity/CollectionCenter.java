@@ -5,6 +5,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 
+import java.util.*;
+
 @Entity
 @Table(name = "collection_centers")
 public class CollectionCenter {
@@ -21,6 +23,14 @@ public class CollectionCenter {
     private double capacityInKg;
     @PositiveOrZero
     private double occupiedCapacityInKg;
+
+    @OneToMany(mappedBy = "collectionCenter")
+    List<DonationBatch> donationBatches = new ArrayList<>();
+
+    public void addDonationBatch(DonationBatch batch){
+        donationBatches.add(batch);
+        batch.setCollectionCenter(this);
+    }
 
     public int getId() {
         return id;

@@ -20,7 +20,11 @@ public class DonationBatch {
 
     @ManyToOne
     @JoinColumn(name = "donor_id")
-    Donor donor;
+    private Donor donor;
+
+    @ManyToOne
+    @JoinColumn(name = "collection_center_id")
+    private CollectionCenter collectionCenter;
 
 
     public int getId() {
@@ -78,4 +82,9 @@ public class DonationBatch {
     public void setDonor(Donor donor) {
         this.donor = donor;
     }
+
+    public void setCollectionCenter(CollectionCenter collectionCenter) {
+        this.collectionCenter = collectionCenter;
+    }
+
 }

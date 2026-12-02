@@ -27,6 +27,6 @@ public class Donor {
 
     public void addDonationBatch(DonationBatch batch){
         donationBatches.add(batch);
-        batch.donor = this;
+        batch.setDonor(this);
     }
 }

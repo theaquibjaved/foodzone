@@ -9,6 +9,7 @@ public class DonationBatchRequest {
     private LocalDate expiryDate;
     private String status;
     private int donorId;
+    private int collectionCenterId;
 
     public String getFoodType() {
         return foodType;
@@ -48,5 +49,9 @@ public class DonationBatchRequest {
 
     public void setDonorId(int donorId) {
         this.donorId = donorId;
+    }
+
+    public int getCollectionCenterId() {
+        return collectionCenterId;
     }
 }
