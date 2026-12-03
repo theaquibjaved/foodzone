@@ -91,4 +91,7 @@ public class DonationBatch {
         this.collectionCenter = collectionCenter;
     }
 
+    public CollectionCenter getCollectionCenter() {
+        return collectionCenter;
+    }
 }

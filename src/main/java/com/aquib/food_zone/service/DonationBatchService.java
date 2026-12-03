@@ -53,16 +53,66 @@ public class DonationBatchService {
         batch.setStatus(DonationStatus.AVAILABLE);
         batch.setCreatedAt(LocalDateTime.now());
 
-        CollectionCenter collectionCenter =
-                collectionCenterRepository.findById(request.getCollectionCenterId())
-                        .orElseThrow(() ->
-                                new RuntimeException("Collection Center not found"));
-
         donor.addDonationBatch(batch);
-        collectionCenter.addDonationBatch(batch);
 
         DonationBatch savedBatch = donationBatchRepository.save(batch);
 
+
+        return new DonationBatchResponse(
+                savedBatch.getId(),
+                savedBatch.getFoodType(),
+                savedBatch.getWeightInKg(),
+                savedBatch.getExpiryDate(),
+                savedBatch.getStatus(),
+                savedBatch.getCreatedAt(),
+                savedBatch.getDonor().getId()
+        );
+    }
+
+    public DonationBatchResponse assignCollectionCenter(
+            int batchId, int collectionCenterId) {
+
+        // Check if donation batch exists
+        DonationBatch batch = donationBatchRepository.findById(batchId)
+                .orElseThrow(() ->
+                        new RuntimeException("Donation batch not found"));
+
+        // Check if collection center exists
+        CollectionCenter collectionCenter = collectionCenterRepository
+                .findById(collectionCenterId)
+                .orElseThrow(() ->
+                        new RuntimeException("Collection center not found"));
+
+        // Check whether batch is already assigned
+        if (batch.getCollectionCenter() != null) {
+            throw new IllegalStateException(
+                    "Donation batch is already assigned");
+        }
+
+        // Check expiry
+        if (batch.getExpiryDate() == null ||
+                batch.getExpiryDate().isBefore(LocalDate.now())) {
+            throw new IllegalStateException(
+                    "Cannot assign an expired donation batch");
+        }
+
+        // Check capacity
+        if (collectionCenter.getAvailableCapacityInKg()
+                < batch.getWeightInKg()) {
+            throw new IllegalStateException(
+                    "Insufficient collection center capacity");
+        }
+
+        collectionCenter.setOccupiedCapacityInKg(
+                collectionCenter.getOccupiedCapacityInKg()
+                        + batch.getWeightInKg());
+
+        collectionCenter.addDonationBatch(batch);
+
+        batch.setStatus(DonationStatus.ASSIGNED);
+
+        collectionCenterRepository.save(collectionCenter);
+        DonationBatch savedBatch = donationBatchRepository.save(batch);
 
         return new DonationBatchResponse(
                 savedBatch.getId(),
