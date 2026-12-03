@@ -11,6 +11,7 @@ import com.aquib.food_zone.repository.DonationBatchRepository;
 import com.aquib.food_zone.repository.DonorRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Service
@@ -28,16 +29,27 @@ public class DonationBatchService {
         this.collectionCenterRepository = collectionCenterRepository;
     }
 
+    private static void validateExpiryDate(LocalDate expiryDate){
+        if(expiryDate == null){
+            throw new IllegalArgumentException("Null expiry date");
+        }
+        if(expiryDate.isBefore(LocalDate.now())){
+            throw new IllegalArgumentException("Expiry date can not be in past");
+        }
+    }
+
     public DonationBatchResponse createDonationBatch(DonationBatchRequest request) {
 
         Donor donor = donorRepository.findById(request.getDonorId())
                 .orElseThrow(() -> new RuntimeException("Donor not found"));
 
         DonationBatch batch = new DonationBatch();
-
+        LocalDate expiryDate = request.getExpiryDate();
+        validateExpiryDate(expiryDate);
+;
         batch.setFoodType(request.getFoodType());
         batch.setWeightInKg(request.getWeightInKg());
-        batch.setExpiryDate(request.getExpiryDate());
+        batch.setExpiryDate(expiryDate);
         batch.setStatus(DonationStatus.AVAILABLE);
         batch.setCreatedAt(LocalDateTime.now());
 

@@ -1,6 +1,7 @@
 package com.aquib.food_zone.dto;
 
 import com.aquib.food_zone.enums.DonationStatus;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 
@@ -8,6 +9,8 @@ public class DonationBatchRequest {
 
     private String foodType;
     private double weightInKg;
+
+    @NotNull(message = "Expiry date is needed")
     private LocalDate expiryDate;
     private int donorId;
     private int collectionCenterId;
