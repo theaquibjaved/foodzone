@@ -10,6 +10,7 @@ import com.aquib.food_zone.repository.CollectionCenterRepository;
 import com.aquib.food_zone.repository.DonationBatchRepository;
 import com.aquib.food_zone.repository.DonorRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -69,6 +70,7 @@ public class DonationBatchService {
         );
     }
 
+    @Transactional
     public DonationBatchResponse assignCollectionCenter(
             int batchId, int collectionCenterId) {
 
@@ -112,8 +114,8 @@ public class DonationBatchService {
         batch.setStatus(DonationStatus.ASSIGNED);
 
         collectionCenterRepository.save(collectionCenter);
-        DonationBatch savedBatch = donationBatchRepository.save(batch);
 
+        DonationBatch savedBatch = donationBatchRepository.save(batch);
         return new DonationBatchResponse(
                 savedBatch.getId(),
                 savedBatch.getFoodType(),
