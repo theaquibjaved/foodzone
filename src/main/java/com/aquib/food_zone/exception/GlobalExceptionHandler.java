@@ -91,7 +91,7 @@ public class GlobalExceptionHandler {
         ErrorResponse errorResponse = new ErrorResponse();
         errorResponse.timestamp = LocalDateTime.now();
         errorResponse.status = 409;
-        errorResponse.error = "Not Found";
+        errorResponse.error = "Conflict";
         errorResponse.message = e.getMessage();
         errorResponse.path = request.getRequestURI();
 

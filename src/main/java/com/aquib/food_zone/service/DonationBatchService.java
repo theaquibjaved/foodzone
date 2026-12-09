@@ -88,6 +88,12 @@ public class DonationBatchService {
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Collection center not found"));
 
+        // Check availability
+        if (batch.getStatus() != DonationStatus.AVAILABLE){
+            throw new ConflictException(
+                    "Only available donation batches will be assgined");
+        }
+
         // Check whether batch is already assigned
         if (batch.getCollectionCenter() != null) {
             throw new ConflictException(
@@ -119,6 +125,7 @@ public class DonationBatchService {
         collectionCenterRepository.save(collectionCenter);
 
         DonationBatch savedBatch = donationBatchRepository.save(batch);
+
         return new DonationBatchResponse(
                 savedBatch.getId(),
                 savedBatch.getFoodType(),
