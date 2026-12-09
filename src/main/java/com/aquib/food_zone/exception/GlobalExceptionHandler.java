@@ -13,7 +13,9 @@ import java.time.LocalDateTime;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErrorResponse> handlingException(MethodArgumentNotValidException e, HttpServletRequest request){
+    public ResponseEntity<ErrorResponse> handlingException(
+            MethodArgumentNotValidException e,
+            HttpServletRequest request){
 
         ErrorResponse errorResponse = new ErrorResponse();
         errorResponse.timestamp = LocalDateTime.now();
@@ -31,7 +33,9 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(DonorNotFoundException.class)
-    public ResponseEntity<ErrorResponse> donorNotFoundException(DonorNotFoundException e, HttpServletRequest request){
+    public ResponseEntity<ErrorResponse> donorNotFoundException(
+            DonorNotFoundException e,
+            HttpServletRequest request){
 
         ErrorResponse errorResponse = new ErrorResponse();
         errorResponse.timestamp = LocalDateTime.now();
@@ -42,6 +46,57 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity
                 .status(404)
+                .body(errorResponse);
+    }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ErrorResponse> resourceNotFoundException(
+            ResourceNotFoundException e,
+            HttpServletRequest request) {
+
+        ErrorResponse errorResponse = new ErrorResponse();
+        errorResponse.timestamp = LocalDateTime.now();
+        errorResponse.status = 404;
+        errorResponse.error = "Not Found";
+        errorResponse.message = e.getMessage();
+        errorResponse.path = request.getRequestURI();
+
+        return ResponseEntity
+                .status(404)
+                .body(errorResponse);
+    }
+
+    @ExceptionHandler(BadRequestException.class)
+    public ResponseEntity<ErrorResponse> badRequestException(
+            BadRequestException e,
+            HttpServletRequest request) {
+
+        ErrorResponse errorResponse = new ErrorResponse();
+        errorResponse.timestamp = LocalDateTime.now();
+        errorResponse.status = 400;
+        errorResponse.error = "Not Found";
+        errorResponse.message = e.getMessage();
+        errorResponse.path = request.getRequestURI();
+
+        return ResponseEntity
+                .status(400)
+                .body(errorResponse);
+    }
+
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity<ErrorResponse> conflictException(
+            ConflictException e,
+            HttpServletRequest request) {
+
+        ErrorResponse errorResponse = new ErrorResponse();
+        errorResponse.timestamp = LocalDateTime.now();
+        errorResponse.status = 409;
+        errorResponse.error = "Not Found";
+        errorResponse.message = e.getMessage();
+        errorResponse.path = request.getRequestURI();
+
+        return ResponseEntity
+                .status(409)
                 .body(errorResponse);
     }
 }

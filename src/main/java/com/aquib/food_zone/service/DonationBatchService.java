@@ -6,6 +6,9 @@ import com.aquib.food_zone.entity.CollectionCenter;
 import com.aquib.food_zone.entity.DonationBatch;
 import com.aquib.food_zone.entity.Donor;
 import com.aquib.food_zone.enums.DonationStatus;
+import com.aquib.food_zone.exception.BadRequestException;
+import com.aquib.food_zone.exception.ConflictException;
+import com.aquib.food_zone.exception.ResourceNotFoundException;
 import com.aquib.food_zone.repository.CollectionCenterRepository;
 import com.aquib.food_zone.repository.DonationBatchRepository;
 import com.aquib.food_zone.repository.DonorRepository;
@@ -77,31 +80,31 @@ public class DonationBatchService {
         // Check if donation batch exists
         DonationBatch batch = donationBatchRepository.findById(batchId)
                 .orElseThrow(() ->
-                        new RuntimeException("Donation batch not found"));
+                        new ResourceNotFoundException("Donation batch not found"));
 
         // Check if collection center exists
         CollectionCenter collectionCenter = collectionCenterRepository
                 .findById(collectionCenterId)
                 .orElseThrow(() ->
-                        new RuntimeException("Collection center not found"));
+                        new ResourceNotFoundException("Collection center not found"));
 
         // Check whether batch is already assigned
         if (batch.getCollectionCenter() != null) {
-            throw new IllegalStateException(
+            throw new ConflictException(
                     "Donation batch is already assigned");
         }
 
         // Check expiry
         if (batch.getExpiryDate() == null ||
                 batch.getExpiryDate().isBefore(LocalDate.now())) {
-            throw new IllegalStateException(
+            throw new BadRequestException(
                     "Cannot assign an expired donation batch");
         }
 
         // Check capacity
         if (collectionCenter.getAvailableCapacityInKg()
                 < batch.getWeightInKg()) {
-            throw new IllegalStateException(
+            throw new ConflictException(
                     "Insufficient collection center capacity");
         }
 
