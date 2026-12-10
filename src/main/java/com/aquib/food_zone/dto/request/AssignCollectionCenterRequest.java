@@ -1,4 +1,4 @@
-package com.aquib.food_zone.dto;
+package com.aquib.food_zone.dto.request;
 
 import lombok.Getter;
 import lombok.Setter;

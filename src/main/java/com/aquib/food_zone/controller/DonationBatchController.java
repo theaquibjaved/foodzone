@@ -1,8 +1,8 @@
 package com.aquib.food_zone.controller;
 
-import com.aquib.food_zone.dto.AssignCollectionCenterRequest;
-import com.aquib.food_zone.dto.DonationBatchRequest;
-import com.aquib.food_zone.dto.DonationBatchResponse;
+import com.aquib.food_zone.dto.request.AssignCollectionCenterRequest;
+import com.aquib.food_zone.dto.request.DonationBatchRequest;
+import com.aquib.food_zone.dto.response.DonationBatchResponse;
 import com.aquib.food_zone.service.DonationBatchService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

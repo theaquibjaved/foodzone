@@ -1,28 +1,21 @@
 package com.aquib.food_zone.controller;
 
-import com.aquib.food_zone.dto.DonorPatchRequest;
-import com.aquib.food_zone.dto.DonorRequest;
-import com.aquib.food_zone.dto.DonorResponse;
+import com.aquib.food_zone.dto.request.DonorPatchRequest;
+import com.aquib.food_zone.dto.request.DonorRequest;
+import com.aquib.food_zone.dto.response.DonorResponse;
 import com.aquib.food_zone.entity.Donor;
 import com.aquib.food_zone.service.DonorService;
-import com.aquib.food_zone.service.FoodDonationService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
+@RequiredArgsConstructor
 public class DonorController {
-    private final FoodDonationService foodDonationService;
     private final DonorService donorService;
-
-    public DonorController(FoodDonationService foodDonationService, DonorService donorService) {
-        this.foodDonationService = foodDonationService;
-        this.donorService = donorService;
-    }
 
     @GetMapping("/api/donors")
     public Page<DonorResponse> getAllDonors(

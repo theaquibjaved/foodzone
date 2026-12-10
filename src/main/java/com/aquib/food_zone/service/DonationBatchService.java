@@ -1,7 +1,7 @@
 package com.aquib.food_zone.service;
 
-import com.aquib.food_zone.dto.DonationBatchRequest;
-import com.aquib.food_zone.dto.DonationBatchResponse;
+import com.aquib.food_zone.dto.request.DonationBatchRequest;
+import com.aquib.food_zone.dto.response.DonationBatchResponse;
 import com.aquib.food_zone.entity.CollectionCenter;
 import com.aquib.food_zone.entity.DonationBatch;
 import com.aquib.food_zone.entity.Donor;

@@ -1,6 +1,6 @@
 package com.aquib.food_zone.exception;
 
-import com.aquib.food_zone.dto.ErrorResponse;
+import com.aquib.food_zone.dto.response.ErrorResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;

@@ -1,6 +1,6 @@
 package com.aquib.food_zone.service;
 
-import com.aquib.food_zone.dto.DonorPatchRequest;
+import com.aquib.food_zone.dto.request.DonorPatchRequest;
 import com.aquib.food_zone.entity.Donor;
 import com.aquib.food_zone.exception.DonorNotFoundException;
 import com.aquib.food_zone.repository.DonorRepository;

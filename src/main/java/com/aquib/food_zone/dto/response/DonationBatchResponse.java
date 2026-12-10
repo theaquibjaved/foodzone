@@ -1,4 +1,4 @@
-package com.aquib.food_zone.dto;
+package com.aquib.food_zone.dto.response;
 
 import com.aquib.food_zone.enums.DonationStatus;
 import lombok.AllArgsConstructor;
