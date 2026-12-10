@@ -39,7 +39,7 @@ public class DonorController {
         } else if(name != null && !name.isBlank()){
             donors =  donorService.getDonorsByName(name, pageable);
         } else {
-            donorService.getAllDonors(pageable);
+            donors = donorService.getAllDonors(pageable);
         }
 
         return donors.map(donor -> {
