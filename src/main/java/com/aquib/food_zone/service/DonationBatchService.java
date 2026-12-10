@@ -13,6 +13,7 @@ import com.aquib.food_zone.repository.CollectionCenterRepository;
 import com.aquib.food_zone.repository.DonationBatchRepository;
 import com.aquib.food_zone.repository.DonorRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,6 +22,7 @@ import java.time.LocalDateTime;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class DonationBatchService {
 
     private final DonationBatchRepository donationBatchRepository;
@@ -37,6 +39,8 @@ public class DonationBatchService {
     }
 
     public DonationBatchResponse createDonationBatch(DonationBatchRequest request) {
+        log.info("Creating donation batch");
+
         Donor donor = donorRepository.findById(request.getDonorId())
                 .orElseThrow(() -> new RuntimeException("Donor not found"));
 
@@ -53,7 +57,7 @@ public class DonationBatchService {
         donor.addDonationBatch(batch);
 
         DonationBatch savedBatch = donationBatchRepository.save(batch);
-
+        log.info("Donation batch created successfully with ID: {}", savedBatch.getId());
         return new DonationBatchResponse(
                 savedBatch.getId(),
                 savedBatch.getFoodType(),
@@ -65,29 +69,39 @@ public class DonationBatchService {
         );
     }
 
+
     @Transactional
     public DonationBatchResponse assignCollectionCenter(
             int batchId, int collectionCenterId) {
 
+        log.info("Assigning batch {} to collection center {}",
+                batchId, collectionCenterId);
+
         // Check if donation batch exists
         DonationBatch batch = donationBatchRepository.findById(batchId)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("Donation batch not found"));
+                .orElseThrow(() -> {
+                    log.warn("Batch {} not found", batchId);
+                    return new ResourceNotFoundException("Donation batch not found");
+                });
 
         // Check if collection center exists
         CollectionCenter collectionCenter = collectionCenterRepository
                 .findById(collectionCenterId)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("Collection center not found"));
+                .orElseThrow(() -> {
+                    log.warn("Collection center {} not found", collectionCenterId);
+                    return new ResourceNotFoundException("Collection center not found");
+                });
 
         // Check availability
-        if (batch.getStatus() != DonationStatus.AVAILABLE){
+        if (batch.getStatus() != DonationStatus.AVAILABLE) {
+            log.warn("Batch {} is not available", batchId);
             throw new ConflictException(
-                    "Only available donation batches will be assgined");
+                    "Only available donation batches will be assigned");
         }
 
         // Check whether batch is already assigned
         if (batch.getCollectionCenter() != null) {
+            log.warn("Batch {} is already assigned", batchId);
             throw new ConflictException(
                     "Donation batch is already assigned");
         }
@@ -95,6 +109,8 @@ public class DonationBatchService {
         // Check expiry
         if (batch.getExpiryDate() == null ||
                 batch.getExpiryDate().isBefore(LocalDate.now())) {
+
+            log.warn("Batch {} is expired or has no expiry date", batchId);
             throw new BadRequestException(
                     "Cannot assign an expired donation batch");
         }
@@ -102,6 +118,10 @@ public class DonationBatchService {
         // Check capacity
         if (collectionCenter.getAvailableCapacityInKg()
                 < batch.getWeightInKg()) {
+
+            log.warn("Insufficient capacity at collection center {}",
+                    collectionCenterId);
+
             throw new ConflictException(
                     "Insufficient collection center capacity");
         }
@@ -118,6 +138,9 @@ public class DonationBatchService {
 
         DonationBatch savedBatch = donationBatchRepository.save(batch);
 
+        log.info("Batch {} successfully assigned to collection center {}",
+                savedBatch.getId(), collectionCenterId);
+
         return new DonationBatchResponse(
                 savedBatch.getId(),
                 savedBatch.getFoodType(),
@@ -128,4 +151,5 @@ public class DonationBatchService {
                 savedBatch.getDonor().getId()
         );
     }
+
 }
