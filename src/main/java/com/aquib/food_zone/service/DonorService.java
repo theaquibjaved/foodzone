@@ -4,17 +4,15 @@ import com.aquib.food_zone.dto.DonorPatchRequest;
 import com.aquib.food_zone.entity.Donor;
 import com.aquib.food_zone.exception.DonorNotFoundException;
 import com.aquib.food_zone.repository.DonorRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class DonorService {
     private final DonorRepository donorRepository;
-
-    public DonorService(DonorRepository donorRepository) {
-        this.donorRepository = donorRepository;
-    }
 
     public Page<Donor> getAllDonors(Pageable pageable) {
         return donorRepository.findAll(pageable);

@@ -1,10 +1,17 @@
 package com.aquib.food_zone.dto;
 
 import com.aquib.food_zone.enums.DonationStatus;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+@Getter
+@AllArgsConstructor
+@Builder
 public class DonationBatchResponse {
 
     private int id;
@@ -14,50 +21,4 @@ public class DonationBatchResponse {
     private DonationStatus status;
     private LocalDateTime createdAt;
     private int donorId;
-
-    public DonationBatchResponse(
-            int id,
-            String foodType,
-            double weightInKg,
-            LocalDate expiryDate,
-            DonationStatus status,
-            LocalDateTime createdAt,
-            int donorId) {
-
-        this.id = id;
-        this.foodType = foodType;
-        this.weightInKg = weightInKg;
-        this.expiryDate = expiryDate;
-        this.status = status;
-        this.createdAt = createdAt;
-        this.donorId = donorId;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public String getFoodType() {
-        return foodType;
-    }
-
-    public double getWeightInKg() {
-        return weightInKg;
-    }
-
-    public LocalDate getExpiryDate() {
-        return expiryDate;
-    }
-
-    public DonationStatus getStatus() {
-        return status;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public int getDonorId() {
-        return donorId;
-    }
 }

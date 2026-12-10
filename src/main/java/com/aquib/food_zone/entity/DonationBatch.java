@@ -2,11 +2,16 @@ package com.aquib.food_zone.entity;
 
 import com.aquib.food_zone.enums.DonationStatus;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "donation_batches")
+@Getter
+@Setter
 public class DonationBatch {
 
     @Id
@@ -14,7 +19,9 @@ public class DonationBatch {
     private int id;
 
     private String foodType;
+
     private double weightInKg;
+
     private LocalDate expiryDate;
 
     @Enumerated(EnumType.STRING)
@@ -29,69 +36,4 @@ public class DonationBatch {
     @ManyToOne
     @JoinColumn(name = "collection_center_id")
     private CollectionCenter collectionCenter;
-
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public String getFoodType() {
-        return foodType;
-    }
-
-    public void setFoodType(String foodType) {
-        this.foodType = foodType;
-    }
-
-    public double getWeightInKg() {
-        return weightInKg;
-    }
-
-    public void setWeightInKg(double weightInKg) {
-        this.weightInKg = weightInKg;
-    }
-
-    public LocalDate getExpiryDate() {
-        return expiryDate;
-    }
-
-    public void setExpiryDate(LocalDate expiryDate) {
-        this.expiryDate = expiryDate;
-    }
-
-    public DonationStatus getStatus() {
-        return status;
-    }
-
-    public void setStatus(DonationStatus status) {
-        this.status = status;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public Donor getDonor() {
-        return donor;
-    }
-
-    public void setDonor(Donor donor) {
-        this.donor = donor;
-    }
-
-    public void setCollectionCenter(CollectionCenter collectionCenter) {
-        this.collectionCenter = collectionCenter;
-    }
-
-    public CollectionCenter getCollectionCenter() {
-        return collectionCenter;
-    }
 }

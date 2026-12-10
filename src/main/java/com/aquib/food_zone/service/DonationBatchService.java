@@ -12,6 +12,7 @@ import com.aquib.food_zone.exception.ResourceNotFoundException;
 import com.aquib.food_zone.repository.CollectionCenterRepository;
 import com.aquib.food_zone.repository.DonationBatchRepository;
 import com.aquib.food_zone.repository.DonorRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,19 +20,12 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Service
+@RequiredArgsConstructor
 public class DonationBatchService {
 
     private final DonationBatchRepository donationBatchRepository;
     private final DonorRepository donorRepository;
     private final CollectionCenterRepository collectionCenterRepository;
-
-    public DonationBatchService(
-            DonationBatchRepository donationBatchRepository,
-            DonorRepository donorRepository, CollectionCenterRepository collectionCenterRepository) {
-        this.donationBatchRepository = donationBatchRepository;
-        this.donorRepository = donorRepository;
-        this.collectionCenterRepository = collectionCenterRepository;
-    }
 
     private static void validateExpiryDate(LocalDate expiryDate){
         if(expiryDate == null){
@@ -43,7 +37,6 @@ public class DonationBatchService {
     }
 
     public DonationBatchResponse createDonationBatch(DonationBatchRequest request) {
-
         Donor donor = donorRepository.findById(request.getDonorId())
                 .orElseThrow(() -> new RuntimeException("Donor not found"));
 
@@ -60,7 +53,6 @@ public class DonationBatchService {
         donor.addDonationBatch(batch);
 
         DonationBatch savedBatch = donationBatchRepository.save(batch);
-
 
         return new DonationBatchResponse(
                 savedBatch.getId(),

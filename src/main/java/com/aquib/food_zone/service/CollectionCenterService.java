@@ -2,17 +2,15 @@ package com.aquib.food_zone.service;
 
 import com.aquib.food_zone.entity.CollectionCenter;
 import com.aquib.food_zone.repository.CollectionCenterRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class CollectionCenterService {
     private final CollectionCenterRepository collectionCenterRepository;
-
-    public CollectionCenterService(CollectionCenterRepository collectionCenterRepository) {
-        this.collectionCenterRepository = collectionCenterRepository;
-    }
 
     public CollectionCenter createCollectionCenter(CollectionCenter collectionCenter){
         validateCapacity(collectionCenter);
@@ -61,5 +59,4 @@ public class CollectionCenterService {
             );
         }
     }
-
 }
