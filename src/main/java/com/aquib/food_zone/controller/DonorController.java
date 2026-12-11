@@ -5,6 +5,7 @@ import com.aquib.food_zone.dto.request.DonorRequest;
 import com.aquib.food_zone.dto.response.DonorResponse;
 import com.aquib.food_zone.entity.Donor;
 import com.aquib.food_zone.service.DonorService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -112,6 +113,4 @@ public class DonorController {
         donorService.deleteDonor(id);
         return ResponseEntity.noContent().build();
     }
-
-
 }
