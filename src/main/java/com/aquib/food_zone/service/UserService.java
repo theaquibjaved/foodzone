@@ -2,11 +2,13 @@ package com.aquib.food_zone.service;
 
 import com.aquib.food_zone.dto.request.LoginRequest;
 import com.aquib.food_zone.dto.request.UserRequest;
+import com.aquib.food_zone.dto.response.LoginResponse;
 import com.aquib.food_zone.dto.response.UserResponse;
 import com.aquib.food_zone.entity.User;
 import com.aquib.food_zone.enums.Role;
 import com.aquib.food_zone.exception.ConflictException;
 import com.aquib.food_zone.repository.UserRepository;
+import com.aquib.food_zone.security.JwtService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -15,7 +17,6 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
 
 @Slf4j
 @Service
@@ -25,6 +26,7 @@ public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
+    private final JwtService jwtService;
 
     public UserResponse registerUser(UserRequest request){
 
@@ -54,16 +56,23 @@ public class UserService {
         return response;
     }
 
-    public UserResponse login(LoginRequest request){
+    public LoginResponse login(LoginRequest request){
+
         authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
+                new UsernamePasswordAuthenticationToken(
+                        request.getEmail(),
+                        request.getPassword()
+                )
         );
 
         User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
 
-        UserResponse response = new UserResponse();
-        response.setId(user.getId());
+        String token = jwtService.generateToken(user);
+
+        LoginResponse response = new LoginResponse();
+        response.setAccessToken(token);
+        response.setUserId(user.getId());
         response.setName(user.getName());
         response.setEmail(user.getEmail());
         response.setRole(user.getRole());
