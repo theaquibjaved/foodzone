@@ -1,5 +1,6 @@
 package com.aquib.food_zone.controller;
 
+import com.aquib.food_zone.dto.request.LoginRequest;
 import com.aquib.food_zone.dto.request.UserRequest;
 import com.aquib.food_zone.dto.response.UserResponse;
 import com.aquib.food_zone.entity.User;
@@ -26,5 +27,14 @@ public class UserController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(createdUser);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<UserResponse> login(@Valid @RequestBody LoginRequest loginRequest){
+        UserResponse response = userService.login(loginRequest);
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(response);
     }
 }
