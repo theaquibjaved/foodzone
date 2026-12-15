@@ -2,13 +2,16 @@
 
     import com.aquib.food_zone.security.CustomUserDetailsService;
     import com.aquib.food_zone.security.JwtAuthenticationFilter;
+    import jakarta.servlet.DispatcherType;
     import jakarta.servlet.http.HttpServletResponse;
     import lombok.RequiredArgsConstructor;
+    import org.springframework.boot.web.servlet.FilterRegistrationBean;
     import org.springframework.context.annotation.Bean;
     import org.springframework.context.annotation.Configuration;
     import org.springframework.security.authentication.AuthenticationManager;
     import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
     import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+    import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
     import org.springframework.security.config.annotation.web.builders.HttpSecurity;
     import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
     import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -20,6 +23,7 @@
 
     @Configuration
     @EnableWebSecurity
+    @EnableMethodSecurity
     @RequiredArgsConstructor
     public class SecurityConfig {
 
@@ -31,6 +35,7 @@
                 DaoAuthenticationProvider authenticationProvider) throws Exception{
             return http
                     .authorizeHttpRequests(auth -> auth
+                            .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                             .requestMatchers("/api/auth/**").permitAll()
                             .anyRequest().authenticated()
                     )
@@ -76,5 +81,17 @@
                 AuthenticationConfiguration configuration) throws Exception {
 
             return configuration.getAuthenticationManager();
+        }
+
+        @Bean
+        public FilterRegistrationBean<JwtAuthenticationFilter>
+        jwtFilterRegistration(JwtAuthenticationFilter filter) {
+
+            FilterRegistrationBean<JwtAuthenticationFilter> registration =
+                    new FilterRegistrationBean<>(filter);
+
+            registration.setEnabled(false);
+
+            return registration;
         }
     }
