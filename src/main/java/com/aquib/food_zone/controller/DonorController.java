@@ -48,6 +48,7 @@ public class DonorController {
         );
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/api/donors/{id}")
     public DonorResponse getDonor(@PathVariable int id){
         Donor donor = donorService.getDonorById(id);
@@ -58,6 +59,7 @@ public class DonorController {
         return donorResponse;
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/api/donors")
     public ResponseEntity<DonorResponse> postDonor(@Valid @RequestBody DonorRequest donorRequest){
         Donor donor = new Donor();
@@ -76,6 +78,7 @@ public class DonorController {
                 .body(donorResponse);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/api/donors/{id}")
     public ResponseEntity<DonorResponse> updateDonor(
             @PathVariable int id,
@@ -95,6 +98,7 @@ public class DonorController {
         return ResponseEntity.ok(response);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PatchMapping("/api/donors/{id}")
     public ResponseEntity<DonorResponse> patchDonor(
             @PathVariable int id,
@@ -110,6 +114,7 @@ public class DonorController {
         return ResponseEntity.ok(response);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/api/donors/{id}")
     public ResponseEntity<Void> deleteDonor(@PathVariable int id) {
         donorService.deleteDonor(id);

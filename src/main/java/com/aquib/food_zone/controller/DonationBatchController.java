@@ -7,6 +7,7 @@ import com.aquib.food_zone.service.DonationBatchService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -18,6 +19,7 @@ public class DonationBatchController {
         this.donationBatchService = donationBatchService;
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'DONOR')")
     @PostMapping
     public ResponseEntity<DonationBatchResponse> createDonationBatch(
             @Valid @RequestBody DonationBatchRequest request) {
@@ -27,6 +29,7 @@ public class DonationBatchController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/{batchId}/assign")
     public ResponseEntity<DonationBatchResponse> assignCollectionCenter(
             @PathVariable int batchId,

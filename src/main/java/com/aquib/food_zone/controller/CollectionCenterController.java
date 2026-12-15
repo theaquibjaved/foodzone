@@ -6,6 +6,7 @@ import com.aquib.food_zone.service.CollectionCenterService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,6 +22,7 @@ public class CollectionCenterController {
     }
 
     // Create Collection Center
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<CollectionCenter> createCollectionCenter(
             @Valid @RequestBody CollectionCenter request) {
@@ -32,6 +34,7 @@ public class CollectionCenterController {
     }
 
     // Get All Collection Centers
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping
     public ResponseEntity<List<CollectionCenter>> getAllCollectionCenters() {
 
@@ -42,6 +45,7 @@ public class CollectionCenterController {
     }
 
     // Get Collection Center By ID
+    @PreAuthorize("hasAnyRole('ADMIN', 'COLLECTION_CENTER')")
     @GetMapping("/{id}")
     public ResponseEntity<CollectionCenter> getCollectionCenterById(
             @PathVariable int id) {
@@ -53,6 +57,7 @@ public class CollectionCenterController {
     }
 
     // Update Collection Center
+    @PreAuthorize("hasAnyRole('ADMIN', 'COLLECTION_CENTER')")
     @PutMapping("/{id}")
     public ResponseEntity<CollectionCenter> updateCollectionCenter(
             @PathVariable int id,
@@ -65,6 +70,7 @@ public class CollectionCenterController {
     }
 
     // Delete Collection Center
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCollectionCenter(
             @PathVariable int id) {
