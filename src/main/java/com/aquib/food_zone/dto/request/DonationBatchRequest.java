@@ -17,5 +17,5 @@ public class DonationBatchRequest {
     @NotNull(message = "Expiry date is needed")
     private LocalDate expiryDate;
 
-    private int donorId;
+    private Integer donorId;
 }

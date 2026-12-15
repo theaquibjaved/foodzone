@@ -6,6 +6,7 @@ import com.aquib.food_zone.entity.CollectionCenter;
 import com.aquib.food_zone.entity.DonationBatch;
 import com.aquib.food_zone.entity.Donor;
 import com.aquib.food_zone.enums.DonationStatus;
+import com.aquib.food_zone.enums.Role;
 import com.aquib.food_zone.exception.BadRequestException;
 import com.aquib.food_zone.exception.ConflictException;
 import com.aquib.food_zone.exception.ResourceNotFoundException;
@@ -38,11 +39,28 @@ public class DonationBatchService {
         }
     }
 
-    public DonationBatchResponse createDonationBatch(DonationBatchRequest request) {
+    public DonationBatchResponse createDonationBatch(DonationBatchRequest request, String userEmail, Role role) {
         log.info("Creating donation batch");
 
-        Donor donor = donorRepository.findById(request.getDonorId())
-                .orElseThrow(() -> new RuntimeException("Donor not found"));
+        Donor donor;
+
+        if (role == Role.DONOR) {
+            donor = donorRepository.findByUserEmail(userEmail)
+                    .orElseThrow(() -> new RuntimeException("Donor profile not found"));
+
+        } else if (role == Role.ADMIN) {
+            log.info("ADMIN requested donor ID: {}", request.getDonorId());
+            if (request.getDonorId() == null) {
+                throw new RuntimeException("Donor ID is required for ADMIN");
+            }
+
+            donor = donorRepository.findById(request.getDonorId())
+                    .orElseThrow(() ->
+                            new RuntimeException("Donor not found"));
+
+        } else {
+            throw new RuntimeException("Unauthorized role");
+        }
 
         DonationBatch batch = new DonationBatch();
         LocalDate expiryDate = request.getExpiryDate();

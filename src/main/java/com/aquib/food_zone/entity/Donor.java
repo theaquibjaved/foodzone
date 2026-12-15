@@ -24,6 +24,10 @@ public class Donor {
     @OneToMany(mappedBy = "donor")
     List<DonationBatch> donationBatches = new ArrayList<>();
 
+    @OneToOne
+    @JoinColumn(name = "user_id", unique = true)
+    private User user;
+
     public void addDonationBatch(DonationBatch batch){
         donationBatches.add(batch);
         batch.setDonor(this);
