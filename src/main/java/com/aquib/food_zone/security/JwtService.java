@@ -9,7 +9,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
-import java.time.Instant;
 import java.util.Date;
 
 @Service
@@ -50,9 +49,9 @@ public class JwtService {
                 .getSubject();
     }
 
-    public boolean isTokenValid(String token, User user){
+    public boolean isTokenValid(String token, CustomUserDetails user){
         try{
-            boolean emailMatches = extractEmail(token).equals(user.getEmail());
+            boolean emailMatches = extractEmail(token).equals(user.getUsername());
 
             Date now = new Date();
             Date expiry = Jwts.parser()
@@ -61,9 +60,9 @@ public class JwtService {
                     .parseSignedClaims(token)
                     .getPayload()
                     .getExpiration();
-            boolean tokenExpired = expiry.after(now);
+            boolean tokenNotExpired = expiry.after(now);
 
-            return emailMatches && !tokenExpired;
+            return emailMatches && tokenNotExpired;
 
         } catch (JwtException | IllegalArgumentException e){
             return false;

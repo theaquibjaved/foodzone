@@ -1,7 +1,9 @@
     package com.aquib.food_zone.config;
 
     import com.aquib.food_zone.security.CustomUserDetailsService;
+    import com.aquib.food_zone.security.JwtAuthenticationFilter;
     import jakarta.servlet.http.HttpServletResponse;
+    import lombok.RequiredArgsConstructor;
     import org.springframework.context.annotation.Bean;
     import org.springframework.context.annotation.Configuration;
     import org.springframework.security.authentication.AuthenticationManager;
@@ -14,10 +16,14 @@
     import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
     import org.springframework.security.crypto.password.PasswordEncoder;
     import org.springframework.security.web.SecurityFilterChain;
+    import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
     @Configuration
     @EnableWebSecurity
+    @RequiredArgsConstructor
     public class SecurityConfig {
+
+        private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
         @Bean
         public SecurityFilterChain securityFilterChain(
@@ -40,6 +46,10 @@
                             )
                     )
                     .authenticationProvider(authenticationProvider)
+                    .addFilterBefore(
+                            jwtAuthenticationFilter,
+                            UsernamePasswordAuthenticationFilter.class
+                    )
                     .build();
         }
 

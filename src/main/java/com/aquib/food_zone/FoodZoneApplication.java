@@ -8,5 +8,4 @@ public class FoodZoneApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(FoodZoneApplication.class, args);
 	}
-
 }
