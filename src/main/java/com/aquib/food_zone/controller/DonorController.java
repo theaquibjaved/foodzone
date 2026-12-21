@@ -5,9 +5,12 @@ import com.aquib.food_zone.dto.request.DonorRequest;
 import com.aquib.food_zone.dto.response.DonorResponse;
 import com.aquib.food_zone.entity.Donor;
 import com.aquib.food_zone.service.DonorService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
@@ -16,15 +19,18 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
+@Tag(name = "Donors", description = "APIs for managing donor information and profiles")
 public class DonorController {
     private final DonorService donorService;
 
+    @Operation(summary = "Get all donors",
+            description = "Retrieves donors with optional filtering and pagination.")
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/api/donors")
     public Page<DonorResponse> getAllDonors(
             @RequestParam(required = false) String city,
             @RequestParam(required = false) String name,
-            Pageable pageable){
+            @ParameterObject Pageable pageable){
 
         Page<Donor> donors = null;
 
@@ -48,6 +54,8 @@ public class DonorController {
         );
     }
 
+    @Operation(summary = "Get donor by ID",
+            description = "Retrieves donor details using the donor ID.")
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/api/donors/{id}")
     public DonorResponse getDonor(@PathVariable int id){
@@ -59,6 +67,8 @@ public class DonorController {
         return donorResponse;
     }
 
+    @Operation(summary = "Create a donor",
+            description = "Registers a new donor.")
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/api/donors")
     public ResponseEntity<DonorResponse> postDonor(@Valid @RequestBody DonorRequest donorRequest){
@@ -78,6 +88,8 @@ public class DonorController {
                 .body(donorResponse);
     }
 
+    @Operation(summary = "Update donor details",
+            description = "Updates the details of an existing donor.")
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/api/donors/{id}")
     public ResponseEntity<DonorResponse> updateDonor(
@@ -98,6 +110,8 @@ public class DonorController {
         return ResponseEntity.ok(response);
     }
 
+    @Operation(summary = "Partially update donor",
+            description = "Updates selected fields of an existing donor.")
     @PreAuthorize("hasRole('ADMIN')")
     @PatchMapping("/api/donors/{id}")
     public ResponseEntity<DonorResponse> patchDonor(
@@ -114,6 +128,8 @@ public class DonorController {
         return ResponseEntity.ok(response);
     }
 
+    @Operation(summary = "Delete a donor",
+            description = "Deletes an existing donor using the donor ID.")
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/api/donors/{id}")
     public ResponseEntity<Void> deleteDonor(@PathVariable int id) {
