@@ -10,9 +10,6 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @OpenAPIDefinition(
-        security = @SecurityRequirement(name = "bearerAuth")
-)
-@OpenAPIDefinition(
         info = @Info(title = "Food Zone API", version = "1.0"),
         servers = {
                 @Server(
