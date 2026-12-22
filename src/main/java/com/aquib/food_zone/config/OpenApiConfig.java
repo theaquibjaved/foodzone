@@ -26,6 +26,7 @@ import java.util.List;
 public class OpenApiConfig {
     @Bean
     public OpenAPI customOpenAPI() {
+        System.out.println("CUSTOM OPENAPI CONFIG LOADED");
         return new OpenAPI()
                 .servers(List.of(new Server()
                                 .url("https://foodzone-production.up.railway.app")
