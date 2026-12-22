@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.models.servers.Server;
 import io.swagger.v3.oas.models.OpenAPI;
 import org.springframework.context.annotation.Bean;
@@ -15,7 +16,13 @@ import java.util.List;
 @Configuration
 @OpenAPIDefinition(
         info = @Info(title = "Food Zone API", version = "1.0"),
-        security = @SecurityRequirement(name = "bearerAuth")
+        security = @SecurityRequirement(name = "bearerAuth"),
+        tags = {
+                @Tag(name = "Authentication", description = "APIs for user registration and authentication"),
+                @Tag(name = "Donors", description = "APIs for managing donor information and profiles"),
+                @Tag(name = "Collection Centers", description = "APIs for managing food collection centers"),
+                @Tag(name = "Donation Batches", description = "APIs for managing food donations")
+        }
 )
 @SecurityScheme(
         name = "bearerAuth",
