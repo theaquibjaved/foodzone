@@ -14,7 +14,21 @@
           "name": "Register",
           "request": {
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Ashar\",\r\n  \"email\": \"ashar@example.com\",\r\n  \"password\": \"password\",\r\n  \"city\": \"London\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
               "raw": "{{baseUrl}}/api/auth/register",
               "host": [
@@ -33,10 +47,15 @@
           "name": "Login",
           "request": {
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"email\": \"new@example.com\",\r\n    \"password\": \"password\"\r\n}",
+              "raw": "{\r\n    \"email\": \"admin@example.com\",\r\n    \"password\": \"password\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -65,10 +84,59 @@
         {
           "name": "Create Donor",
           "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Aquib\",\r\n  \"city\": \"Lucknow\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/donors",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "donors"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Donors",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
-              "raw": ""
+              "raw": "{{baseUrl}}/api/donors",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "donors"
+              ]
             }
           },
           "response": []
@@ -79,18 +147,15 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": ""
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Get All Donors",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": ""
+              "raw": "{{baseUrl}}/api/donors/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "donors",
+                "1"
+              ]
             }
           },
           "response": []
@@ -98,16 +163,31 @@
       ]
     },
     {
-      "name": "Donations",
+      "name": "Donation Batches",
       "item": [
         {
           "name": "Create Donation Batch",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"weightInKg\": 500,\r\n  \"expiryDate\": \"2026-12-20\"\r\n}",
+              "raw": "{\r\n  \"foodType\": \"Vegetables\",\r\n  \"weightInKg\": 20,\r\n  \"expiryDate\": \"2027-12-01\",\r\n  \"donorId\": 6\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -128,19 +208,19 @@
           "response": []
         },
         {
-          "name": "Get Donation",
+          "name": "Get Donation Batch",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/donation-batches/{batchId}",
+              "raw": "{{baseUrl}}/api/donation-batches/1",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
                 "donation-batches",
-                "{batchId}"
+                "1"
               ]
             }
           },
@@ -149,8 +229,23 @@
         {
           "name": "Assign Collection Center",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\r\n  \"collectionCenterId\": 1\r\n}",
@@ -183,8 +278,23 @@
         {
           "name": "Create Collection Center",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\r\n  \"name\": \"Lucknow Collection Center\",\r\n  \"city\": \"Lucknow\",\r\n  \"address\": \"Gomti Nagar, Lucknow\",\r\n  \"capacityInKg\": 2000\r\n}",
@@ -248,7 +358,12 @@
           "name": "Update Collection Center",
           "request": {
             "method": "PUT",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\r\n  \"name\": \"Lucknow Collection Center\",\r\n  \"city\": \"Lucknow\",\r\n  \"address\": \"Gomti Nagar, Lucknow\",\r\n  \"capacityInKg\": 2000\r\n}",
@@ -300,7 +415,14 @@
           "name": "ADMIN access",
           "request": {
             "auth": {
-              "type": "bearer"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
@@ -321,7 +443,14 @@
           "name": "DONOR access",
           "request": {
             "auth": {
-              "type": "bearer"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
@@ -342,7 +471,14 @@
           "name": "COLLECTION_CENTER access",
           "request": {
             "auth": {
-              "type": "bearer"
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
             },
             "method": "GET",
             "header": [],
