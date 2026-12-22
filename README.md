@@ -302,8 +302,8 @@ Sensitive configuration values are externalized using environment variables.
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/theaquibjaved/food-zone.git
-cd food-zone
+git clone https://github.com/theaquibjaved/foodzone.git
+cd foodzone
 ```
 
 ### 2. Create the Database
@@ -375,6 +375,20 @@ http://localhost:8080/swagger-ui/index.html
 http://localhost:8080/v3/api-docs
 
 You can explore endpoints, view request and response schemas, and authorize protected endpoints using a JWT access token.
+
+
+## Production Deployment
+
+Food Zone is deployed on Railway.
+
+**Production Swagger UI:**
+https://foodzone-production.up.railway.app/swagger-ui/index.html
+
+**OpenAPI Documentation:**
+https://foodzone-production.up.railway.app/v3/api-docs
+
+The backend uses Railway MySQL for its production database.
+Production credentials and JWT secrets are managed through environment variables.
 
 ## Postman Collection
 
